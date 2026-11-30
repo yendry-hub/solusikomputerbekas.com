@@ -7,8 +7,8 @@
 
   var CONFIG = {
     siteId: 'solusikomputerbekas.com',
-    // Opsional: Isi jika suatu saat memasang Google Ads conversion di domain ini
-    adsConversionSendTo: '',
+    // Google Ads Conversion ID untuk klik WA/Telepon
+    adsConversionSendTo: 'AW-783745259/APiECIyovZYBEOuB3PUC',
     // GRATIS: Isi dengan URL Web App Google Apps Script Anda untuk mencatat klik WA
     // ke Google Sheets + menampilkan Built-in Visitor Counter global di footer.
     // Contoh: 'https://script.google.com/macros/s/AKfycb.../exec'
@@ -120,6 +120,11 @@
           event_label: locationTag,
           site_domain: CONFIG.siteId
         });
+        if (CONFIG.adsConversionSendTo) {
+          window.gtag('event', 'conversion', {
+            send_to: CONFIG.adsConversionSendTo
+          });
+        }
       }
       recordLocalEvent('phone_clicks');
     });
