@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://solusikomputerbekas.com/sitemap.xml
